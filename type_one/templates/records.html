@@ -64,7 +64,7 @@
               <td>{{ record.glucose_level }}</td>
             {% endif %}
             {%  if request.user.show_bread_units %} 
-              <td>{{ record.bread_units }}000</td>
+              <td>{{ record.bread_units|floatformat:1 }}</td>
             {% endif %}
             {%  if request.user.show_calories %} 
               <td>{{ record.calories }}</td>
@@ -76,7 +76,7 @@
               <td>{{ record.carbs }}</td>
             {% endif %} 
             {%  if request.user.show_carbohydrates_today %} 
-              <td>{{ record.get_carbs_today }}</td>
+              <td>{{ record.get_carbs_today|floatformat:1 }}</td>
             {% endif %}            
             <td>
               {% for photo in record.photos.all %}
@@ -88,7 +88,7 @@
               {{record.notes}}<br/>
               {% endif %}
               {% for meal in record.get_meals %}
-              <b>{{ meal.get_calories }} kkal</b>&nbsp;&nbsp;{% trans meal.ingredient_unit.ingredient.name %},{% trans meal.ingredient_unit.unit.name %}&nbsp;&nbsp;{{meal.quantity}}<br/>
+              <b>{{ meal.get_calories|floatformat:1 }} kkal</b>&nbsp;&nbsp;{% trans meal.ingredient_unit.ingredient.name %},{% trans meal.ingredient_unit.unit.name %}&nbsp;&nbsp;{{meal.quantity}}<br/>
               {% endfor %}
             </small></td>            
             <td class="flex-nowrap" style="max-width: 100px;">
